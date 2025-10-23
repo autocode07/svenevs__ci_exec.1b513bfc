@@ -453,12 +453,7 @@ class CMakeParser(argparse.ArgumentParser):
         if registered:
             return registered
 
-        # If still not found, search all actions added.
-        for action in self._actions:
-            if arg == action.dest or arg in action.option_strings:
-                return action
-
-        return None  # Not found x0
+        return None
 
     def _get_registered_argument(self, arg: str) -> Optional[argparse.Action]:
         # Search based off flags: --shared, -G, etc.
