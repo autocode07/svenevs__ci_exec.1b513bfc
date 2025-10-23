@@ -560,9 +560,11 @@ class CMakeParser(argparse.ArgumentParser):
         return parsed_args
 
     def _register_argument(self, flag: str, *, dest: str, **kwargs):
-        arg = self.add_argument(flag, dest=dest, **kwargs)
-        self.flag_map[flag] = arg
-        self.dest_map[dest] = arg
+        """TODO: Implement this function"""
+        action = self.add_argument(flag, dest=dest, **kwargs)
+        self.flag_map[flag] = action
+        self.dest_map[dest] = action
+        return action
 
     def remove(self, *args: str):
         """
